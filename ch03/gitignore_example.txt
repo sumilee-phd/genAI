@@ -1,0 +1,4 @@
+# .gitignore 예시 — API 키가 든 파일을 저장소에 올리지 않기 (교재 3.8절)
+.env
+*.key
+config_local.py

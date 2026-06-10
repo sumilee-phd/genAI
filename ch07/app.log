@@ -1,0 +1,22 @@
+2026-06-10 14:00:03 INFO  gateway 헬스체크 정상 (payment-api, order-api, auth-api)
+2026-06-10 14:00:31 INFO  payment-api 요청 처리 980건/분
+2026-06-10 14:01:12 INFO  order-api 주문 생성 412건/분
+2026-06-10 14:01:55 WARN  payment-api DB 커넥션 풀 사용률 81%
+2026-06-10 14:02:11 INFO  payment-api 요청 처리 1,024건/분
+2026-06-10 14:02:40 INFO  auth-api 로그인 성공률 99.2%
+2026-06-10 14:03:05 WARN  payment-api DB 커넥션 풀 사용률 92%
+2026-06-10 14:03:41 ERROR payment-api DB connection timeout (pool exhausted)
+2026-06-10 14:03:42 ERROR payment-api 결제 요청 실패: 500 Internal Server Error
+2026-06-10 14:03:58 ERROR payment-api 결제 요청 실패: 500 Internal Server Error
+2026-06-10 14:04:10 ERROR order-api 주문 확정 실패: payment-api 응답 없음
+2026-06-10 14:04:33 ERROR order-api 주문 확정 실패: payment-api 응답 없음
+2026-06-10 14:04:51 WARN  order-api 재시도 큐 길이 120 초과
+2026-06-10 14:05:02 WARN  gateway payment-api 헬스체크 연속 실패 3회
+2026-06-10 14:05:30 CRITICAL gateway payment-api 트래픽 차단 (circuit open)
+2026-06-10 14:05:45 INFO  auth-api 로그인 성공률 98.9%
+2026-06-10 14:06:20 ERROR payment-api DB connection timeout (pool exhausted)
+2026-06-10 14:07:01 INFO  payment-api DB 커넥션 풀 재설정 시작
+2026-06-10 14:08:14 INFO  payment-api DB 커넥션 풀 재설정 완료 (사용률 35%)
+2026-06-10 14:08:40 INFO  gateway payment-api 헬스체크 정상, 트래픽 재개
+2026-06-10 14:09:12 INFO  order-api 재시도 큐 처리 완료
+2026-06-10 14:10:00 INFO  gateway 전 서비스 정상

@@ -1,0 +1,8 @@
+date,time,level,message
+2026-06-10,14:03:41,ERROR,payment-api DB connection timeout (pool exhausted)
+2026-06-10,14:03:42,ERROR,payment-api 결제 요청 실패: 500 Internal Server Error
+2026-06-10,14:03:58,ERROR,payment-api 결제 요청 실패: 500 Internal Server Error
+2026-06-10,14:04:10,ERROR,order-api 주문 확정 실패: payment-api 응답 없음
+2026-06-10,14:04:33,ERROR,order-api 주문 확정 실패: payment-api 응답 없음
+2026-06-10,14:05:30,CRITICAL,gateway payment-api 트래픽 차단 (circuit open)
+2026-06-10,14:06:20,ERROR,payment-api DB connection timeout (pool exhausted)
