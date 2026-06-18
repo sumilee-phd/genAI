@@ -1,0 +1,31 @@
+# === API 키·비밀값은 절대 올리지 않습니다 (교재 3장·8장) ===
+.env
+.env.*
+*.key
+config_local.py
+secrets.*
+
+# === 실습 중 생성되는 결과물 (정답 파일 errors_expected.csv는 추적합니다) ===
+errors.csv
+error_top.csv
+worklog.md
+.ipynb_checkpoints/
+# Colab 노트북을 로컬에서 실행하면 생기는 산출물
+colab/app.log
+colab/empty.log
+colab/errors.csv
+colab/error_top.csv
+colab/report.md
+my_prompts.md
+
+# === 파이썬 ===
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# === 에디터·OS ===
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

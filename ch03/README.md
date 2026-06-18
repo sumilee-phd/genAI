@@ -1,5 +1,7 @@
 # 3장 — Google AI Studio와 코드 생성
 
+> 실습 6(API 호출)은 [Colab 노트북 `colab/ch03_gemini_api.ipynb`](../colab/README.md)에서 설치 없이 바로 할 수 있습니다. (API 키 필요)
+
 ## 실습 목록
 
 ### 실습 1. Few-shot 출력 형식 설계
@@ -20,12 +22,16 @@ AI Studio에서 형식이 고정되는지 확인하세요.
 
 ### 실습 6. 첫 API 호출
 ```
-pip install google-genai
+pip install google-genai          # 또는: python -m pip install -r ../requirements.txt
 # GEMINI_API_KEY 환경 변수 등록 후
 python api_call.py
 ```
 같은 프롬프트를 채팅 화면과 API로 실행해 결과를 비교하세요.
-**주의: API 키는 절대 코드에 직접 적지 않습니다. 이 폴더의 .gitignore 예시를 참고하세요.**
+**주의: API 키는 절대 코드에 직접 적지 않습니다. 이 폴더의 .gitignore 예시와 저장소 루트 `.gitignore`를 참고하세요.**
+
+> 키가 등록됐는지 먼저 확인: 저장소 루트에서 `python setup_check.py`.
+> 키·설치 관련 오류는 `TROUBLESHOOTING.md`의 5·6번 항목을 보세요.
+> `api_call.py`의 모델 이름은 AI Studio의 현재 사용 가능한 모델로 바꿔도 됩니다.
 
 ## 결과 기록표
 
@@ -34,3 +40,15 @@ python api_call.py
 | 1 | 5번 실행 중 형식 유지 횟수 |  /5 |
 | 4 | 온도 낮음/높음 차이 한 줄 |  |
 | 6 | API 응답 첫 줄 |  |
+
+## 심화 과정 — 책 한 걸음 더
+
+> 코드 실습 장입니다. 아래는 [Colab 노트북](../colab/ch03_gemini_api.ipynb)을 확장해 해볼 수 있습니다.
+
+1. **구조화 출력 + 검증 루프** — 응답을 JSON으로 받게 하고, `json.loads`로 파싱해 실패하면 "형식이 틀렸으니 JSON만 다시"라고 자동 재요청하는 루프를 만드세요. 몇 번 만에 성공하는지 기록합니다.
+2. **두 모델 비교 측정** — 같은 프롬프트를 모델 2개로 호출해 **응답 길이·지연 시간(`time`)·내용 차이**를 표로 비교합니다. 비용/속도/품질의 트레이드오프를 한 줄로 결론냅니다.
+3. **함수 호출(tool) 맛보기** — "현재 시각을 알려주는 함수"를 정의해 모델이 그 함수를 호출하도록 시키고, 모델이 직접 답할 때와 무엇이 달라지는지 관찰합니다.
+
+**완료 기준:** 검증 루프 성공 횟수 + 모델 비교 표 + 함수 호출 성공 로그.
+
+> 코드 활동 정답: 1번 검증 루프 → [`solutions/advanced/ch03_json_retry.py`](../solutions/advanced/README.md) (먼저 직접 만든 뒤 비교하세요).
